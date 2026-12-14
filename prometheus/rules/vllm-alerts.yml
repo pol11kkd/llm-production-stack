@@ -1,0 +1,153 @@
+groups:
+  - name: vllm-alerts
+    interval: 30s
+    rules:
+      # High-level service health
+      - alert: VLLMDown
+        expr: up{job="vllm"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "vLLM instance is down"
+          description: "vLLM has been down for more than 1 minute"
+
+      # Request latency
+      - alert: VLLMHighLatency
+        expr: histogram_quantile(0.95, rate(vllm:request_latency_seconds_bucket[5m])) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "vLLM high latency (p95 > 10s)"
+          description: "95th percentile latency is {{ $value }}s"
+
+      - alert: VLLMExtremeLatency
+        expr: histogram_quantile(0.99, rate(vllm:request_latency_seconds_bucket[5m])) > 30
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "vLLM extreme latency (p99 > 30s)"
+          description: "99th percentile latency is {{ $value }}s"
+
+      # Error rate
+      - alert: VLLMHighErrorRate
+        expr: rate(vllm:request_failed_total[5m]) / rate(vllm:request_total[5m]) > 0.05
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "vLLM high error rate (>5%)"
+          description: "Error rate is {{ $value | humanizePercentage }}"
+
+      # Queue depth
+      - alert: VLLMQueueBacklog
+        expr: vllm:queue_size > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "vLLM request queue backlog"
+          description: "Queue size is {{ $value }} requests"
+
+      # GPU utilization
+      - alert: VLLMGPUUnderutilized
+        expr: avg(rate(dcgm_gpu_utilization[5m])) by (gpu) < 20
+        for: 15m
+        labels:
+          severity: info
+        annotations:
+          summary: "GPU underutilized (<20%)"
+          description: "GPU {{ $labels.gpu }} utilization is {{ $value }}%"
+
+      - alert: VLLMGPUOverheating
+        expr: dcgm_gpu_temp > 85
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "GPU overheating (>85°C)"
+          description: "GPU {{ $labels.gpu }} temperature is {{ $value }}°C"
+
+      # Memory
+      - alert: VLLMGPUMemoryHigh
+        expr: (dcgm_gpu_memory_used / dcgm_gpu_memory_total) > 0.95
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "GPU memory > 95%"
+          description: "GPU {{ $labels.gpu }} memory usage is {{ $value | humanizePercentage }}"
+
+      # Throughput
+      - alert: VLLMLowThroughput
+        expr: rate(vllm:request_total[5m]) < 0.1
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "vLLM low throughput"
+          description: "Request rate is {{ $value }}/sec"
+
+  - name: ollama-alerts
+    interval: 60s
+    rules:
+      - alert: OllamaDown
+        expr: up{job="ollama"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Ollama instance is down"
+
+      - alert: OllamaNoModels
+        expr: ollama_models_loaded == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "No models loaded in Ollama"
+
+  - name: infrastructure-alerts
+    interval: 60s
+    rules:
+      - alert: HighCPUUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU usage on {{ $labels.instance }}"
+
+      - alert: HighMemoryUsage
+        expr: (node_memory_MemTotal_bytes - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High memory usage on {{ $labels.instance }}"
+
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Disk space low on {{ $labels.instance }} ({{ $labels.mountpoint }})"
+
+      - alert: PrometheusDown
+        expr: up{job="prometheus"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Prometheus is down"
+
+      - alert: GrafanaDown
+        expr: up{job="grafana"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Grafana is down"
