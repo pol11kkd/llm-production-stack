@@ -197,6 +197,18 @@ open benchmark_results/latest/report.html
 - **4GB+ RAM** (8GB+ recommended)
 - **20GB+ disk space** for models
 
+
+## 🔗 Connect With Us
+
+- 🤖 **Telegram Shop Bot:** [@AIfreeapi_bot](https://t.me/AIfreeapi_bot)
+- 📢 **Telegram Channel:** [@channel234443](https://t.me/channel234443)
+- 📖 **Dev.to:** [@ai_dev_tools](https://dev.to/ai_dev_tools)
+- 🐦 **X/Twitter:** [@JetSettydutx](https://x.com/JetSettydutx)
+- 📝 **Hashnode:** [@aidevtools](https://hashnode.com/@aidevtools)
+- 💻 **GitHub (Main):** [github.com/pol11kkd/ai-dev-tools](https://github.com/pol11kkd/ai-dev-tools)
+- 🚀 **GitHub (LLM Production Stack):** [github.com/pol11kkd/llm-production-stack](https://github.com/pol11kkd/llm-production-stack)
+- 💰 **GitHub (LLM Cost Calculator):** [github.com/pol11kkd/llm-cost-calculator](https://github.com/pol11kkd/llm-cost-calculator)
+
 ## 📄 License
 
 MIT — use freely, attribution appreciated.
