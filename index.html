@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Production Stack - Deploy LLMs in Production in 5 Minutes</title>
+    <meta name="description" content="Production-ready LLM inference infrastructure: vLLM + Ollama + Nginx + Prometheus + Grafana + DCGM. Deploy in 5 minutes.">
+    <meta property="og:title" content="LLM Production Stack - Deploy LLMs in Production in 5 Minutes">
+    <meta property="og:description" content="Production-ready LLM inference: vLLM + Ollama + Nginx + Prometheus + Grafana + DCGM. Deploy in 5 minutes.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pol11kkd.github.io/llm-production-stack/">
+    <meta name="twitter:card" content="summary_large_image">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #1a1a2e; background: #f8f9fa; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: white; padding: 80px 0; text-align: center; }
+        h1 { font-size: 3.5rem; margin-bottom: 20px; background: linear-gradient(90deg, #00d4aa, #00a3cc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.5rem; opacity: 0.9; max-width: 800px; margin: 0 auto 40px; }
+        .btn { display: inline-block; padding: 16px 32px; background: #00d4aa; color: #1a1a2e; font-weight: bold; text-decoration: none; border-radius: 8px; font-size: 1.1rem; transition: transform 0.2s, box-shadow 0.2s; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 212, 170, 0.4); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 80px 0; }
+        .feature { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid #00d4aa; }
+        .feature h3 { color: #1a1a2e; margin-bottom: 15px; font-size: 1.5rem; }
+        .feature p { color: #666; line-height: 1.7; }
+        .stack { background: #1a1a2e; color: white; padding: 80px 20px; }
+        .stack h2 { text-align: center; font-size: 2.5rem; margin-bottom: 40px; }
+        .stack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .stack-item { background: #16213e; padding: 30px; border-radius: 12px; border-left: 4px solid #00d4aa; }
+        .stack-item h3 { color: #00d4aa; margin-bottom: 10px; }
+        .stack-item p { opacity: 0.8; }
+        .cta { text-align: center; padding: 80px 20px; }
+        .cta h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .cta p { font-size: 1.2rem; opacity: 0.8; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        footer { background: #1a1a2e; color: #888; text-align: center; padding: 40px 20px; }
+        code { background: #1a1a2e; color: #00d4aa; padding: 2px 8px; border-radius: 4px; font-family: monospace; }
+        pre { background: #1a1a2e; color: #eee; padding: 20px; border-radius: 8px; overflow-x: auto; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>LLM Production Stack</h1>
+            <p class="subtitle">Deploy production-ready LLM inference in 5 minutes. vLLM + Ollama + Nginx + Prometheus + Grafana + DCGM. No vendor lock-in, full control, /usr/bin/bash API costs.</p>
+            <a href="https://github.com/pol11kkd/llm-production-stack" class="btn">Deploy in 5 Minutes →</a>
+            <p style="margin-top: 30px; opacity: 0.7;">GitHub: <a href="https://github.com/pol11kkd/llm-production-stack" style="color: #00d4aa;">pol11kkd/llm-production-stack</a></p>
+        </div>
+    </header>
+
+    <div class="container features">
+        <div class="feature">
+            <h3>🚀 One-Command Deploy</h3>
+            <p>Clone, configure, run. Single command starts vLLM, Ollama, Nginx, Prometheus, Grafana, and DCGM exporter with Docker Compose.</        </div>
+        <div class="feature">
+            <h3>📊 Production Monitoring</h3>
+            <p>Pre-built Grafana dashboards: request latency (p50/p95/p99), throughput, GPU metrics, queue depth, error rates. 15 pre-configured alerts.</p>
+        </div>
+        <div class="feature">
+            <h3>🔒 Production Ready</h3>
+            <p>Rate limiting, SSL termination, health checks, automated backups, benchmarking tools, and automated operations scripts included.</        </div>
+        <div class="feature">
+            <h3>💰 Zero API Costs</h3>
+            <p>Run your own models locally. No per-token fees, no vendor lock-in, full data privacy. Run Llama-3, Mistral, Phi-3, or any GGUF model.</p>
+        </div>
+    </div>
+
+    <div class="stack">
+        <div class="container">
+            <h2>The Stack</h2>
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <h3>vLLM</h3>
+                    <p>High-throughput OpenAI-compatible API server with PagedAttention for maximum throughput.</                </div>
+                <div class="stack-item">
+                    <h3>Ollama</h3>
+                    <p>Local model management and inference. Easy model pulling, quantization, and serving.</p>
+                </div>
+                <div class="stack-item">
+                    <h3>Nginx</h3>
+                    <p>Reverse proxy with rate limiting, SSL termination, request routing, and health checks.</                </div>
+                <div class="stack-item">
+                    <h3>Prometheus + Grafana</h3>
+                    <p>Metrics collection, 15 pre-configured alerts, and beautiful pre-built dashboards.</p>
+                </div>
+                <div class="stack-item">
+                    <h3>DCGM Exporter</h3>
+                    <p>NVIDIA GPU metrics: utilization, temperature, memory, power, clock speeds.</p>
+                </div>
+                <div class="stack-item">
+                    <h3>Node Exporter</h3>
+                    <p>System metrics: CPU, RAM, disk, network. Full infrastructure visibility.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta">
+        <h2>Deploy in 5 Minutes</h2>
+        <p>Clone, configure, run. Your production LLM infrastructure ready in minutes, not weeks.</p>
+        <a href="https://github.com/pol11kkd/llm-production-stack" class="btn">Get Started on GitHub →</a>
+    </div>
+
+    <footer>
+        <p>MIT License | Built by <a href="https://github.com/pol11kkd" style="color: #00d4aa;">@pol11kkd</a> | <a href="https://github.com/pol11kkd/llm-production-stack" style="color: #00d4aa;">View on GitHub</a></p>
+    </footer>
+</body>
+</html>
