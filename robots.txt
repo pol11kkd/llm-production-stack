@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pol11kkd.github.io/llm-production-stack/sitemap.xml
+
+# Disallow private/admin paths
+Disallow: /admin/
+Disallow: /api/
+Disallow: /scripts/
+Disallow: /docker/
+Disallow: /nginx/
+Disallow: /prometheus/
+Disallow: /grafana/
+Disallow: /scripts/
